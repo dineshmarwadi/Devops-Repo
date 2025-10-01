@@ -1,0 +1,9 @@
+:root{--bg:#f7f7fb;--card:#fff;--accent:#0366d6}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);margin:0;padding:20px}
+.container{max-width:800px;margin:0 auto}
+.search{display:flex;gap:8px;margin-bottom:16px}
+.search input{flex:1;padding:8px;border:1px solid #ddd;border-radius:6px}
+.search button{padding:8px 12px;background:var(--accent);color:#fff;border:none;border-radius:6px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);padding:12px;border-radius:8px;border:1px solid #eee}
+.error{color:#b00020}
