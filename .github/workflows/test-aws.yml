@@ -1,0 +1,29 @@
+name: Connect to AWS
+
+on:
+  push:
+    branches:
+      - main
+
+# OIDC permissions are required to request the JWT token from GitHub
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  AWSConnect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git clone repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          audience: sts.amazonaws.com
+          aws-region: us-east-1 # Change to your target AWS region
+          role-to-assume: arn:aws:iam::198434896914:role/github-action-aws-role # Replace with your IAM Role ARN
+
+      - name: Test AWS Connection
+        run: |
+          aws sts get-caller-identity
